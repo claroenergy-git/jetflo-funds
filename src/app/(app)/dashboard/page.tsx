@@ -3,6 +3,7 @@ import { getSupabase } from "@/lib/supabase/server";
 import { requireProfile, getFundRequests, getPurchaseOrders } from "@/lib/data";
 import { withUserContext } from "@/lib/db";
 import { PageTitle, Card } from "@/components/ui";
+import { ExportRequestsButton } from "@/components/export-requests-button";
 import {
   inr,
   fmtMoney,
@@ -252,6 +253,7 @@ export default async function DashboardPage({
         <PageTitle
           title="Executive Ledger Dashboard"
           sub="JetFlo Manufacturing Unit — CAPEX Plant Setup & Live Production Burn Rate"
+          actions={<ExportRequestsButton />}
         />
         <form className="flex flex-wrap items-center gap-2 text-xs" action="/dashboard">
           <Link

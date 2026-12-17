@@ -3,6 +3,7 @@ import { requireProfile, getFundRequests } from "@/lib/data";
 import { PageTitle } from "@/components/ui";
 import { RequestTable } from "@/components/request-table";
 import { RequestFilters } from "@/components/request-filters";
+import { ExportRequestsButton } from "@/components/export-requests-button";
 
 export default async function RequestsPage({
   searchParams,
@@ -26,14 +27,17 @@ export default async function RequestsPage({
         title={profile.role === "requester" ? "My Fund Requests" : "All Fund Requests"}
         sub={`${rows?.length ?? 0} request${(rows?.length ?? 0) === 1 ? "" : "s"} logged in ledger`}
         actions={
-          profile.role === "requester" ? (
+          <div className="flex flex-wrap items-center gap-2">
+            <ExportRequestsButton />
+            {profile.role === "requester" && (
             <Link
               href="/requests/new"
               className="inline-flex items-center gap-1.5 rounded-xl bg-[#1e3e30] px-4 py-2.5 text-xs font-bold text-white shadow-[0_2px_8px_rgba(30,62,48,0.2)] hover:bg-[#142d21] hover:scale-[1.02] transition cursor-pointer"
             >
               + Raise New Request
             </Link>
-          ) : undefined
+            )}
+          </div>
         }
       />
 

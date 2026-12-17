@@ -1,6 +1,6 @@
 # Proposed Features — Discussion Notes
 
-**Status:** Discussion only — nothing in this file has been built.
+**Status:** Mostly discussion. Built so far: §2c review mode, §2d Excel download (each section says so).
 **Purpose:** Consolidates everything proposed/decided in the efficiency review session,
 so it isn't lost in chat history. One item (Purchase Orders) went all the way to a full
 spec and has its own file: [PURCHASE-ORDERS-SPEC.md](PURCHASE-ORDERS-SPEC.md).
@@ -112,6 +112,13 @@ creating `jetflo_ai_reader`, and a company Anthropic API key.
 Full detail: [REVIEW-MODE-SPEC.md](REVIEW-MODE-SPEC.md). Accounts work through the queue one
 request after another: each opens on the decision panel, and "Move to next request" follows
 every decision. Previous and Skip move only between undecided requests. No database change.
+
+## 2d. Download all requests as Excel — built
+
+Full detail: [EXPORT-REQUESTS-SPEC.md](EXPORT-REQUESTS-SPEC.md). "Download Excel" on Requests and
+the Dashboard gives every submitted request, first to latest: party, item, amounts with
+currency, decision (approved / rejected / …) and dates. Each user gets only what they can
+already see in the portal. No database change.
 
 ---
 

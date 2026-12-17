@@ -11,6 +11,7 @@
   "dependencies": {
     "@google-cloud/storage": "^7.14.0",
     "bcryptjs": "^2.4.3",
+    "exceljs": "^4.4.0",
     "html2canvas": "^1.4.1",
     "jose": "^5.9.6",
     "jspdf": "^4.2.1",
